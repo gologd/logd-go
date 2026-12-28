@@ -16,7 +16,12 @@ go get github.com/gologd/logd-go
 
 ## Quickstart
 
-Initialize `logd.NewHandler` once in `main.go`,; register it with `slog.SetDefault`; and call `defer logdHandler.Close()` during shutdown:
+Within `main.go`:
+
+- Initialize `logd.NewHandler`
+- Register it with `slog.SetDefault`
+- Call `defer logdHandler.Close()` during shutdown
+- Optionally correlate requests witha a shared `trace_id`
 
 ```go
 package main
@@ -30,7 +35,7 @@ import (
 )
 
 func main() {
-  // Initialize Log'd at startup.
+	// Initialize Log'd at startup.
 	logdHandler := logd.NewHandler(
 		os.Getenv("LOGD_INGEST_URL"),  // https://api.gologd.com/ingest
 		os.Getenv("LOGD_INGEST_KEY"),  // Your Log'd API ingest key
@@ -38,11 +43,11 @@ func main() {
 		os.Getenv("ENVIRONMENT_NAME"), // e.g. production
 		slog.LevelDebug,
 	)
-  // Flush logs at shutdown.
+	// Flush logs at shutdown.
 	defer logdHandler.Close()
 
 	// Log shipping option A:
-  // Ship exclusively to Log'd.
+	// Ship exclusively to Log'd.
 	slog.SetDefault(slog.New(logdHandler))
 
 	// Log shipping option B:
@@ -50,7 +55,7 @@ func main() {
 	// stdoutHandler := slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelDebug})
 	// slog.SetDefault(slog.New(slog.NewMultiHandler(stdoutHandler, logdHandler)))
 
-  // Wire your existing services and routes as usual.
+	// Wire your existing services and routes as usual.
 	mux := http.NewServeMux()
 	// [...]
 
