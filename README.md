@@ -21,7 +21,7 @@ Within `main.go`:
 - Initialize `logd.NewHandler`.
 - Register it with `slog.SetDefault`.
 - Call `logdHandler.Close()` at shutdown.
-- Optionally correlate requests witha a shared `trace_id`.
+- Optionally correlate requests with a shared `trace_id`.
 
 ```go
 package main
@@ -59,7 +59,7 @@ func main() {
   mux := http.NewServeMux()
   // [...]
 
-  // Optional: Automatically attach a shared trace_id to every log event in a reqeust.
+  // Optional: Automatically attach a shared trace_id to every log event in a request.
   _ = http.ListenAndServe(":8080", logd.TraceMiddleware(mux))
 }
 ```
