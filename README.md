@@ -1,12 +1,12 @@
 # logd-go
 
-Go [`log/slog`](https://pkg.go.dev/log/slog) handler, HTTP trace middleware, and `http.RoundTripper` logger for shipping structured JSON logs to **Log'd**.
+Go [`log/slog`](https://pkg.go.dev/log/slog) handler, HTTP trace middleware, and `http.RoundTripper` logger for shipping structured JSON logs to Log'd.
 
-- **No external dependencies.** Uses only the Go standard library (`Go 1.21+`).
-- **Drop-in `slog.Handler`.** No changes required to existing `slog` calls.
-- **Non-blocking batch delivery.** Flushes buffered log entries asynchronously every 1s or 100 events, with graceful `Close()` draining on shutdown.
-- **Request correlation.** Propagates a shared `trace_id` across every logged entry within an HTTP request.
-- **Outbound HTTP telemetry.** Wraps `http.Client.Transport` to automatically capture request JSON, response JSON, status codes, latencies, and errors.
+- No external dependencies. Uses only the Go standard library (`Go 1.21+`).
+- Drop-in `slog.Handler`. No changes required to existing `slog` calls.
+- Non-blocking batch delivery. Flushes buffered log entries asynchronously every 1s or 100 events, with graceful `Close()` draining on shutdown.
+- Request correlation. Propagates a shared `trace_id` across every logged entry within an HTTP request.
+- Outbound HTTP telemetry. Wraps `http.Client.Transport` to automatically capture request JSON, response JSON, status codes, latencies, and errors.
 
 ## Installation
 
@@ -80,8 +80,8 @@ resp, err := client.Do(req.WithContext(ctx))
 
 ## Documentation and Reference
 
-- **Go integration with Log'd:** [https://docs.gologd.com/ingestion/go](https://docs.gologd.com/ingestion/go)
-- **API Reference:** [https://pkg.go.dev/github.com/gologd/logd-go](https://pkg.go.dev/github.com/gologd/logd-go)
+- Go integration with Log'd: [https://docs.gologd.com/ingestion/go](https://docs.gologd.com/ingestion/go)
+- API Reference: [https://pkg.go.dev/github.com/gologd/logd-go](https://pkg.go.dev/github.com/gologd/logd-go)
 
 ## License
 
