@@ -46,12 +46,10 @@ func main() {
   // Flush logs at shutdown.
   defer logdHandler.Close()
 
-  // Log shipping option A:
-  // Ship exclusively to Log'd.
+  // Option A: Ship exclusively to Log'd.
   slog.SetDefault(slog.New(logdHandler))
 
-  // Log shipping option B:
-  // Ship to both stdout and Log'd. (NewMultiHandler requires Go 1.26+.)
+  // Option B: Ship to both stdout and Log'd. (NewMultiHandler requires Go 1.26+.)
   // stdoutHandler := slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelDebug})
   // slog.SetDefault(slog.New(slog.NewMultiHandler(stdoutHandler, logdHandler)))
 
